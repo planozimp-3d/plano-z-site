@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "id": "geek",
+      "name": "Geek e cultura pop",
+      "desc": "Colecionáveis, personagens, anime e universos favoritos.",
+      "cover": ""
+    },
+    {
+      "id": "casa",
+      "name": "Casa e utilidades",
+      "desc": "Organização, acessórios e soluções para o dia a dia.",
+      "cover": ""
+    },
+    {
+      "id": "decoracao",
+      "name": "Decoração",
+      "desc": "Vasos, esculturas e detalhes que transformam ambientes.",
+      "cover": ""
+    },
+    {
+      "id": "ferramentas",
+      "name": "Ferramentas e peças funcionais",
+      "desc": "Suportes, organizadores de oficina e peças sob medida.",
+      "cover": ""
+    },
+    {
+      "id": "gamer",
+      "name": "Gamer e setup",
+      "desc": "Acessórios para controles, periféricos e sua estação de trabalho.",
+      "cover": ""
+    },
+    {
+      "id": "presentes",
+      "name": "Presentes personalizados",
+      "desc": "Nomes, lembranças e peças feitas para alguém especial.",
+      "cover": ""
+    },
+    {
+      "id": "pet",
+      "name": "Universo pet",
+      "desc": "Ideias de acessórios e brinquedos para animais, sujeitos à avaliação de segurança.",
+      "cover": ""
+    },
+    {
+      "id": "datas",
+      "name": "Datas comemorativas",
+      "desc": "Enfeites e lembranças para ocasiões especiais.",
+      "cover": ""
+    },
+    {
+      "id": "empresas",
+      "name": "Empresas e eventos",
+      "desc": "Brindes, identidade visual e peças para sua empresa.",
+      "cover": ""
+    },
+    {
+      "id": "projetos",
+      "name": "Projetos sob medida",
+      "desc": "Protótipos, adaptações e ideias que ainda não ganharam forma.",
+      "cover": ""
+    }
+  ],
+  "products": [
+    {
+      "id": "modelo-1",
+      "theme": "geek",
+      "subcategory": "Colecionáveis",
+      "title": "Pikachu de Natal",
+      "desc": "Uma miniatura temática para decoração, presentes e coleções.",
+      "url": "https://makerworld.com.cn/zh/models/1804526-bao-ke-meng-sheng-dan-pi-qia-qiu-xue-zhi-zhu-fu",
+      "photoURL": "https://makerworld.bblmw.cn/makerworld/model/CN58f04b43f52020/design/2025-11-24_8614d018d8f8a.png?x-oss-process=image%2Fresize%2Cw_1000%2Fformat%2Cwebp%2Fignore-error%2C1",
+      "author": "Criador no MakerWorld CN"
+    },
+    {
+      "id": "modelo-2",
+      "theme": "geek",
+      "subcategory": "Pokémon",
+      "title": "Pokébola clássica",
+      "desc": "Uma peça colecionável inspirada no universo Pokémon.",
+      "url": "https://makerworld.com/en/models/1336563-pokeball-original",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/USfd31fbe9b7bc4/design/2025-04-29_aa8cdd81007008.jpg?x-oss-process=image%2Fresize%2Cw_1000%2Fformat%2Cwebp",
+      "author": "Poke Prints"
+    },
+    {
+      "id": "modelo-3",
+      "theme": "gamer",
+      "subcategory": "Controles",
+      "title": "Suportes modulares para controles",
+      "desc": "Combine cores e módulos para organizar sua coleção.",
+      "url": "https://makerworld.com/es/models/199292-modular-controller-holder",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/US47927d4a6e4dbe/design/2024-02-22_6d907340ccb83.jpeg?x-oss-process=image%2Fresize%2Cw_1000%2Fformat%2Cwebp",
+      "author": "D3signLane"
+    },
+    {
+      "id": "modelo-4",
+      "theme": "gamer",
+      "subcategory": "Áudio",
+      "title": "Suporte para mini microfone Hollyland",
+      "desc": "Transforme seu microfone Hollyland em um mini microfone de mão com cores e detalhes personalizados.",
+      "url": "https://makerworld.com/pt/models/3244057-mini-microphone-hollyland-microphone-holder?from=recommend#profileId-3675809",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/US6582b2b3a73dba/design/75f605bd04a8fc03.png?x-oss-process=image%2Fresize%2Cw_1200",
+      "author": "GROGO3D"
+    },
+    {
+      "id": "modelo-5",
+      "theme": "casa",
+      "subcategory": "Organização",
+      "title": "Organizador de fios",
+      "desc": "Presilhas reutilizáveis para guardar cabos e carregadores.",
+      "url": "https://makerworld.com/en/models/675366-cable-organizer",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/DSM00000000675366/design/2025-12-19_324c005b0919b8.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "author": "Singh Design"
+    },
+    {
+      "id": "modelo-6",
+      "theme": "casa",
+      "subcategory": "Organização",
+      "title": "Caixa organizadora de cabos USB",
+      "desc": "Organizador com divisórias para cabos, carregadores e pequenos acessórios eletrônicos.",
+      "url": "https://makerworld.com/pt/models/2268549-usb-cable-organizer-box-tray-iphone-samsung?from=recommend#profileId-2472601",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/US308523116a62c2/design/05bde317d1901863.png",
+      "author": "Gorilla Labs"
+    },
+    {
+      "id": "modelo-7",
+      "theme": "decoracao",
+      "subcategory": "Vasos",
+      "title": "Vaso decorativo Hearty",
+      "desc": "Vasinho com rosto delicado e mãos em formato de coração, para plantas pequenas ou decoração.",
+      "url": "https://makerworld.com/pt/models/2462393-hearty-pot-cute-heart-hands-decor?from=recommend#profileId-2703241",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/US4a6eedde80c2df/design/d380104c6fa5f37d.png",
+      "author": "CozyCraftStudios"
+    },
+    {
+      "id": "modelo-8",
+      "theme": "ferramentas",
+      "subcategory": "Suportes",
+      "title": "Suporte para furadeira",
+      "desc": "Aproveite melhor o espaço da sua oficina com suportes sob medida.",
+      "url": "https://makerworld.com/en/models/1381128-parkside-performance-aku-drill-holder",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/USdad4ee85dc6914/design/2025-05-03_9bb5d0f8e4f018.jpg?x-oss-process=image%2Fresize%2Cw_1000%2Fformat%2Cwebp",
+      "author": "Martin"
+    },
+    {
+      "id": "modelo-9",
+      "theme": "ferramentas",
+      "subcategory": "Organização",
+      "title": "Organizador de brocas",
+      "desc": "Organize brocas e acessórios de diferentes tamanhos.",
+      "url": "https://makerworld.com/en/models/1166964-parametric-drill-milling-bit-holder",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/DSM00000001166964/design/2025-03-02_72bcb69d49dfd.jpeg?x-oss-process=image%2Fresize%2Cw_1000%2Fformat%2Cwebp",
+      "author": "raximax"
+    },
+    {
+      "id": "modelo-10",
+      "theme": "presentes",
+      "subcategory": "Chaveiros",
+      "title": "Chaveiros com nome",
+      "desc": "Escolha nomes, cores e formatos para criar lembranças únicas.",
+      "url": "https://makerworld.com/en/models/831106-keychain-creator-fully-customizable-3d-keycharm",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/USecef5bc1d1a299/design/2024-11-28_9573c9ac52f06.jpg?x-oss-process=image%2Fresize%2Cw_1000%2Fformat%2Cwebp",
+      "author": "RMmaker"
+    },
+    {
+      "id": "modelo-11",
+      "theme": "datas",
+      "subcategory": "Natal",
+      "title": "Rena de Natal com efeito de tricô",
+      "desc": "Enfeite natalino com textura inspirada em tricô, ideal para decoração e presentes.",
+      "url": "https://makerworld.com/pt/models/1968949-knitted-reindeer-christmas?from=recommend#profileId-2116883",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/US348cbd57d37b41/design/53c4087a0b48947c.jpg",
+      "author": "Smoggy3D"
+    },
+    {
+      "id": "modelo-12",
+      "theme": "pet",
+      "subcategory": "Brinquedos",
+      "title": "Brinquedo de gato em anel infinito",
+      "desc": "Brinquedo circular com bolinha que percorre a pista, uma ideia de entretenimento para gatos.",
+      "url": "https://makerworld.com/pt/models/189281-cat-ring-toy-donut-inifinty-ball-loop?from=recommend#profileId-208730",
+      "photoURL": "https://makerworld.bblmw.com/makerworld/model/US115e1563ed2eec/design/04545922523bcffd.jpg",
+      "author": "Scratchplate3D"
+    }
+  ]
+}
