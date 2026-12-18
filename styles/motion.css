@@ -1,0 +1,795 @@
+/* ==========================================================================
+   Plano Z / Motion System
+   Blue brand palette, no third-party runtime.
+   ========================================================================== */
+
+:root {
+  --pz-surface: #fff;
+  --pz-soft: #eef2f6;
+  --pz-text: #172c42;
+  --pz-muted: #40566e;
+  --pz-border: #c5d0dc;
+  --pz-accent: #193b60;
+  --pz-on: #fff;
+  --pz-ease: cubic-bezier(.22, .8, .25, 1);
+}
+
+/* ==========================================================================
+   Dark Theme
+   ========================================================================== */
+
+html[data-pz-theme="dark"] {
+  color-scheme: dark;
+  --pz-surface: #142a40;
+  --pz-soft: #0e2033;
+  --pz-text: #edf5ff;
+  --pz-muted: #b7cce2;
+  --pz-border: #3d5874;
+  --pz-accent: #b9d8f8;
+  --pz-on: #102237;
+  --ink: #edf5ff;
+  --muted: #b7cce2;
+  --ice: #0e2033;
+  --line: #3d5874;
+  --pale: #203d59;
+}
+
+html[data-pz-theme="dark"] body,
+html[data-pz-theme="dark"] .catalog,
+html[data-pz-theme="dark"] .portfolio,
+html[data-pz-theme="dark"] .quote-section,
+html[data-pz-theme="dark"] .faq {
+  background: var(--pz-soft);
+  color: var(--pz-text);
+}
+
+html[data-pz-theme="dark"] :is(
+  .theme-card,
+  .product,
+  .work,
+  .review-panel,
+  .quote-form,
+  .copy-result,
+  .catalog-empty,
+  .external-note,
+  .filter,
+  .catalog-search,
+  .field input,
+  .field textarea,
+  .field select
+) {
+  background: var(--pz-surface);
+  border-color: var(--pz-border);
+  color: var(--pz-text);
+}
+
+html[data-pz-theme="dark"] :is(
+  .catalog .section-title,
+  .portfolio .section-title,
+  .quote-section h2,
+  .faq h2,
+  .product-info h3,
+  .quote-form .field label,
+  .faq summary,
+  .eyebrow,
+  .theme-cta,
+  .mini-benefits div,
+  .catalog-placeholder
+) {
+  color: var(--pz-text);
+}
+
+html[data-pz-theme="dark"] :is(
+  .catalog .lead,
+  .portfolio .lead,
+  .quote-section .lead,
+  .faq .lead,
+  .product-info p,
+  .product-info .credit,
+  .portfolio .work small,
+  .review-panel p,
+  .quote-form .privacy,
+  .quote-form .required-note,
+  .external-note,
+  .subtle,
+  .theme-info p,
+  .theme-meta,
+  .catalog-count
+) {
+  color: var(--pz-muted);
+}
+
+html[data-pz-theme="dark"] :is(.quote-form input, .quote-form textarea, .catalog-search)::placeholder {
+  color: #a6bdd4;
+}
+
+html[data-pz-theme="dark"] .model-actions .btn.outline {
+  background: var(--pz-surface);
+  color: var(--pz-text);
+  border-color: var(--pz-border);
+}
+
+html[data-pz-theme="dark"] .filter[aria-pressed=true] {
+  background: #b9d8f8;
+  color: #102237;
+}
+
+html[data-pz-theme="dark"] .quote-form .error-text {
+  color: #ffb5b5;
+}
+
+html[data-pz-theme="dark"] .product-visual.photo-link,
+html[data-pz-theme="dark"] .theme-visual {
+  background: #203d59;
+  border-color: var(--pz-border);
+}
+
+html.pz-theme-change :is(
+  body,
+  .catalog,
+  .portfolio,
+  .quote-section,
+  .faq,
+  .product,
+  .theme-card,
+  .quote-form,
+  .review-panel,
+  .work,
+  .field input,
+  .field textarea,
+  .field select
+) {
+  transition:
+    background-color .35s var(--pz-ease),
+    color .35s var(--pz-ease),
+    border-color .35s var(--pz-ease);
+}
+
+/* ==========================================================================
+   Scroll Progress & Loading Skeletons
+   ========================================================================== */
+
+#pzScrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  background: transparent;
+}
+
+#pzScrollProgress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #83b9ed;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+}
+
+#pzScrollProgress.is-loading span {
+  width: 35%;
+  animation: pz-load 1.2s ease-in-out infinite;
+}
+
+@keyframes pz-load {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(390%);
+  }
+}
+
+.pz-skeleton {
+  height: 285px;
+  border: 1px solid var(--pz-border);
+  border-radius: 14px;
+  background: var(--pz-surface);
+  overflow: hidden;
+  padding: 0 18px 18px;
+}
+
+.pz-skeleton i,
+.pz-skeleton b,
+.pz-skeleton em {
+  display: block;
+  border-radius: 7px;
+  background: linear-gradient(100deg, var(--pz-soft) 25%, var(--pz-border) 48%, var(--pz-soft) 72%);
+  background-size: 220% 100%;
+  animation: pz-shimmer 1.6s linear infinite;
+}
+
+.pz-skeleton i {
+  height: 175px;
+  margin: 0 -18px 18px;
+  border-radius: 0;
+}
+
+.pz-skeleton b {
+  height: 18px;
+  width: 65%;
+  margin-bottom: 12px;
+}
+
+.pz-skeleton em {
+  height: 11px;
+  width: 90%;
+}
+
+@keyframes pz-shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+.pz-photo-loading {
+  background: linear-gradient(100deg, var(--pz-soft) 25%, var(--pz-border) 48%, var(--pz-soft) 72%) !important;
+  background-size: 220% 100% !important;
+  animation: pz-shimmer 1.6s linear infinite;
+}
+
+.pz-photo-loading img {
+  opacity: 0 !important;
+}
+
+.theme-visual img {
+  transition: opacity .35s var(--pz-ease), transform .45s var(--pz-ease);
+}
+
+.pz-enter {
+  animation: pz-enter .34s var(--pz-ease) both;
+}
+
+@keyframes pz-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Save Button & Floating Toolbar
+   ========================================================================== */
+
+.pz-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  border: 1px solid var(--pz-border);
+  border-radius: 8px;
+  background: var(--pz-surface);
+  color: var(--pz-text);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.pz-save[aria-pressed=true] {
+  background: var(--pz-soft);
+  border-color: var(--pz-accent);
+  color: var(--pz-accent);
+}
+
+.pz-save:active,
+.pz-tool:active {
+  transform: scale(.96);
+}
+
+.pz-save svg,
+.pz-tool svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pz-toolbar {
+  position: fixed;
+  z-index: 35;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid var(--pz-border);
+  border-radius: 16px;
+  background: var(--pz-surface);
+  color: var(--pz-text);
+  box-shadow: 0 8px 32px #081b3240;
+  animation: pz-enter .45s var(--pz-ease);
+}
+
+.pz-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--pz-text);
+  font: 650 13px var(--body);
+  transition: transform .2s, background .2s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pz-tool:hover {
+  background: var(--pz-soft);
+}
+
+.pz-tool-primary {
+  background: var(--pz-accent);
+  color: var(--pz-on);
+}
+
+.pz-tool-primary:hover {
+  background: var(--pz-accent);
+  filter: brightness(.94);
+}
+
+.pz-count {
+  min-width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pz-soft);
+  color: var(--pz-text);
+  font: 700 11px var(--mono);
+}
+
+.pz-stack {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.pz-stack img,
+.pz-stack i {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 23px;
+  height: 23px;
+  border: 1.5px solid var(--pz-surface);
+  border-radius: 5px;
+  background: var(--pz-border);
+  object-fit: cover;
+  box-shadow: 0 1px 3px #0003;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transition: transform .25s var(--pz-ease);
+}
+
+.pz-pop {
+  animation: pz-pop .3s var(--pz-ease);
+}
+
+@keyframes pz-pop {
+  50% {
+    transform: scale(1.17);
+  }
+}
+
+.pz-particle {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--pz-accent);
+  animation: pz-particle .48s ease-out forwards;
+}
+
+@keyframes pz-particle {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(140deg) scale(.2);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Saved Ideas Dialog
+   ========================================================================== */
+
+.pz-dialog {
+  position: fixed;
+  inset: auto 20px 88px auto;
+  margin: 0;
+  width: min(440px, calc(100% - 32px));
+  max-height: min(75dvh, 680px);
+  border: 1px solid var(--pz-border);
+  border-radius: 18px;
+  background: var(--pz-surface);
+  color: var(--pz-text);
+  padding: 0;
+  box-shadow: 0 16px 70px #06172e55;
+  overflow: hidden;
+}
+
+.pz-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: pz-enter .3s var(--pz-ease);
+}
+
+.pz-dialog::backdrop {
+  background: #07192b66;
+  backdrop-filter: blur(3px);
+}
+
+.pz-dialog-head,
+.pz-dialog-foot {
+  padding: 18px;
+  flex: none;
+}
+
+.pz-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  border-bottom: 1px solid var(--pz-border);
+}
+
+.pz-dialog-head h2 {
+  font-size: 23px;
+}
+
+.pz-dialog-head p,
+.pz-dialog-foot p {
+  font-size: 12px;
+  color: var(--pz-muted);
+  margin-top: 5px;
+}
+
+.pz-dialog-foot {
+  border-top: 1px solid var(--pz-border);
+  display: grid;
+  gap: 8px;
+}
+
+.pz-dialog-foot .btn {
+  width: 100%;
+}
+
+.pz-dialog-foot .btn.outline {
+  color: var(--pz-text);
+  border-color: var(--pz-border);
+}
+
+.pz-list {
+  padding: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 110px;
+  touch-action: pan-y;
+}
+
+.pz-list-inner {
+  display: grid;
+  gap: 8px;
+  transition: transform .3s var(--pz-ease);
+}
+
+.pz-empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--pz-muted);
+  animation: pz-enter .3s var(--pz-ease);
+}
+
+.pz-empty strong {
+  display: block;
+  color: var(--pz-text);
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.pz-swipe {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--pz-border);
+  border-radius: 10px;
+  background: #9a3030;
+  touch-action: pan-y;
+}
+
+.pz-swipe-action {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  background: #9a3030;
+  color: white;
+  border: 0;
+  font-size: 12px;
+  font-weight: 700;
+  visibility: hidden;
+}
+
+.pz-swipe.is-open .pz-swipe-action {
+  visibility: visible;
+}
+
+.pz-swipe-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--pz-surface);
+  transition: transform .28s var(--pz-ease);
+  min-height: 68px;
+}
+
+.pz-swipe.is-open .pz-swipe-body {
+  transform: translateX(-90px);
+}
+
+.pz-swipe-body img,
+.pz-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  background: var(--pz-soft);
+  border-radius: 7px;
+  flex: none;
+}
+
+.pz-swipe-body strong {
+  font-size: 13px;
+  line-height: 1.3;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.pz-remove {
+  border: 0;
+  background: var(--pz-soft);
+  color: var(--pz-text);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  flex: none;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.pz-hold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+
+.pz-hold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pz-border);
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pz-hold.holding::before {
+  transform: scaleX(1);
+  transition: transform .85s linear;
+}
+
+/* ==========================================================================
+   Form Feedback & Quote Selection
+   ========================================================================== */
+
+.pz-field-feedback {
+  display: block;
+  min-height: 0;
+  font-size: 11px;
+  margin-top: 5px;
+  color: var(--pz-muted);
+  line-height: 1.35;
+}
+
+.pz-field-feedback:empty {
+  display: none;
+}
+
+.quote-form .field.pz-valid :is(input, textarea, select) {
+  border-color: #49896e;
+}
+
+.quote-form .field.pz-invalid :is(input, textarea, select) {
+  border-color: #ba4545;
+}
+
+.pz-invalid .pz-field-feedback {
+  color: #a42e2e;
+}
+
+html[data-pz-theme="dark"] .pz-invalid .pz-field-feedback {
+  color: #ffb5b5;
+}
+
+.pz-quote-selection {
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--pz-border);
+  border-radius: 9px;
+  background: var(--pz-surface);
+  color: var(--pz-text);
+  font-size: 13px;
+}
+
+.pz-quote-selection button {
+  background: none;
+  border: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px;
+}
+
+.pz-enhanced .mobile-cta {
+  display: none !important;
+}
+
+.pz-enhanced .footer {
+  padding-bottom: 105px;
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion
+   ========================================================================== */
+
+@media (max-width: 700px) {
+  .pz-toolbar {
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+  }
+
+  .pz-tool {
+    padding: 8px 10px;
+    min-height: 44px;
+  }
+
+  .pz-tool-primary {
+    flex: 1;
+  }
+
+  .pz-dialog {
+    inset: auto 10px 78px 10px;
+    width: auto;
+    max-height: calc(100dvh - 100px);
+  }
+
+  .pz-skeleton {
+    height: 235px;
+  }
+
+  .pz-skeleton i {
+    height: 140px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pz-tool {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .pz-stack {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-particle {
+    display: none;
+  }
+
+  .pz-skeleton i,
+  .pz-skeleton b,
+  .pz-skeleton em,
+  .pz-photo-loading {
+    animation: none !important;
+  }
+
+  .pz-enter,
+  .pz-pop,
+  .pz-toolbar,
+  .pz-dialog[open] {
+    animation: none !important;
+  }
+
+  .pz-list-inner,
+  .pz-swipe-body {
+    transition: none !important;
+  }
+
+  .pz-hold.holding::before {
+    transition: transform .85s linear !important;
+  }
+
+  #pzScrollProgress.is-loading span {
+    animation: none !important;
+    transform: scaleX(1);
+  }
+}
+
+/* ==========================================================================
+   Final Interaction & Focus Refinements
+   ========================================================================== */
+
+.product-info .pz-save {
+  align-self: stretch;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--pz-border);
+  border-radius: 8px;
+  background: var(--pz-surface);
+  color: var(--pz-text);
+  text-align: center;
+  text-decoration: none;
+}
+
+.product-info .pz-save[aria-pressed=true] {
+  background: var(--pz-soft);
+  border-color: var(--pz-accent);
+  color: var(--pz-accent);
+}
+
+.product-info .pz-save:hover {
+  border-color: var(--pz-accent);
+  text-decoration: none;
+}
+
+.pz-empty svg {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.pz-tool:focus-visible,
+.pz-save:focus-visible,
+.pz-remove:focus-visible,
+.pz-hold:focus-visible {
+  outline: 3px solid #5e87b8;
+  outline-offset: 2px;
+}
+
+.pz-dialog button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.pz-toolbar .pz-stack[hidden] {
+  display: none !important;
+}
